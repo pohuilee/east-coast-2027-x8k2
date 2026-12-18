@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2027/1/2–1/4 花東北海岸三日自駕小旅行</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Font Awesome 圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 載入 Noto Sans TC 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#082f49',
+            },
+            sand: {
+              50: '#f8fafc',
+              100: '#fefce8',
+              200: '#fef9c3',
+              300: '#e2e8f0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 卡片跳轉高亮動畫 */
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(2, 132, 199, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+    }
+    .highlight-card {
+      animation: pulseHighlight 1.6s ease-out 2;
+      border-color: #0284c7 !important;
+    }
+
+    /* SVG 地圖節點互動樣式 */
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .map-node:hover {
+      transform: scale(1.25);
+    }
+
+    /* 圖片載入失敗的美觀備援漸層背景 */
+    .img-fallback {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 大型 Hero 橫幅（使用本機相對路徑 images/hero-qingshui.jpg＋海洋藍漸層備援） -->
+  <header class="relative w-full h-[300px] sm:h-[360px] flex flex-col justify-end overflow-hidden shadow-xl">
+    <img src="images/hero-qingshui.jpg"
+         alt="花蓮清水斷崖壯闊海景"
+         loading="eager"
+         onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0c4a6e 100%)';"
+         class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
+    <!-- 漸層遮罩確保文字清晰 -->
+    <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/95 via-ocean-800/60 to-ocean-900/30"></div>
+
+    <!-- Hero 內容區 -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-6 sm:pb-8 text-white">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-amber-300 text-xs font-bold mb-3 shadow-sm">
+        <i class="fa-solid fa-car-side"></i>
+        <span>2027/1/2（六）— 1/4（一）｜3 天 2 夜自駕環島</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight drop-shadow-md leading-tight">
+        花東北海岸三日自駕小旅行
+      </h1>
+      <p class="text-sm sm:text-base text-sky-100/95 font-medium mt-2 max-w-2xl drop-shadow">
+        屏東楓港 ➔ 台9線南迴公路 ➔ 臺東看夕陽吃牛排 ➔ 鹿野＆台11海線 ➔ 蘇花改 ➔ 壯圍海邊 ➔ 萬里泡湯 ➔ 新北三重
+      </p>
+    </div>
+  </header>
+
+  <!-- 黏性導覽頁籤列 -->
+  <div class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-sand-300 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5">
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchPage('itinerary')" id="nav-itinerary"
+          class="nav-btn flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all flex items-center justify-center gap-2 bg-ocean-600 text-white shadow-md">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>行程總覽</span>
+        </button>
+        <button onclick="switchPage('places')" id="nav-places"
+          class="nav-btn flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-ocean-50 hover:text-ocean-600">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>景點介紹與導航</span>
+        </button>
+        <button onclick="switchPage('routes')" id="nav-routes"
+          class="nav-btn flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-ocean-50 hover:text-ocean-600">
+          <i class="fa-solid fa-route"></i>
+          <span>交通路線圖解</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 頁面 1：行程總覽 ==================== -->
+    <section id="page-itinerary" class="page-section space-y-6">
+      <!-- 頂部旅程數據摘要卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-sand-300/80 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-road"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500">預估總里程</p>
+            <p class="text-xl font-black text-ocean-800">約 566 公里</p>
+            <p class="text-[11px] text-slate-500">含市區繞行建議抓 575–585 km</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-sand-300/80 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sand-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500">預估純車程時間</p>
+            <p class="text-xl font-black text-ocean-800">約 11 小時 30 分</p>
+            <p class="text-[11px] text-slate-500">分段看海與泡湯休息節奏輕鬆</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-sand-300/80 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-bed"></i>
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-xs font-bold text-slate-500">精選住宿 2 晚</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=台東市中山里和平街132號" target="_blank" rel="noopener"
+               class="text-xs font-bold text-slate-800 hover:text-ocean-600 flex items-center gap-1 truncate transition">
+              <span>D1：鴻瑞輕旅2館（和平街132號）</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-ocean-500 shrink-0"></i>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=花蓮市國聯五路105號" target="_blank" rel="noopener"
+               class="text-xs font-bold text-slate-800 hover:text-ocean-600 flex items-center gap-1 truncate transition">
+              <span>D2：路境行旅-花蓮站前館</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-ocean-500 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 1 / Day 2 / Day 3 切換頁籤 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <div class="flex bg-sand-300/50 p-1.5 rounded-2xl gap-1.5 w-full sm:w-auto">
+          <button onclick="switchDay('day1')" id="tab-day1"
+            class="day-tab flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-black transition-all bg-ocean-600 text-white shadow-md">
+            Day 1｜1/2（六）
+          </button>
+          <button onclick="switchDay('day2')" id="tab-day2"
+            class="day-tab flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-black transition-all text-slate-600 hover:bg-white">
+            Day 2｜1/3（日）
+          </button>
+          <button onclick="switchDay('day3')" id="tab-day3"
+            class="day-tab flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-black transition-all text-slate-600 hover:bg-white">
+            Day 3｜1/4（一）
+          </button>
+        </div>
+        <div id="day-summary-pill" class="text-xs sm:text-sm font-bold text-ocean-700 bg-ocean-50 border border-ocean-200 px-4 py-2 rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>約 112 公里｜純車程約 2 小時 28 分</span>
+        </div>
+      </div>
+
+      <!-- 行程時間軸容器（由 JS 動態產生含縮圖卡片） -->
+      <div id="timeline-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 頁面 2：景點介紹與導航 ==================== -->
+    <section id="page-places" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sand-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-ocean-800">景點介紹與 Google Maps 導航</h2>
+          <p class="text-sm text-slate-500 mt-0.5">點擊下方標籤快速篩選，所有卡片皆支援一鍵開啟 Google Maps 精準導航。</p>
+        </div>
+        <!-- 篩選列 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterPlaces('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-ocean-600 text-white shadow-sm">全部</button>
+          <button onclick="filterPlaces('day1')" data-filter="day1" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-ocean-50">Day 1</button>
+          <button onclick="filterPlaces('day2')" data-filter="day2" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-ocean-50">Day 2</button>
+          <button onclick="filterPlaces('day3')" data-filter="day3" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-ocean-50">Day 3</button>
+          <button onclick="filterPlaces('stayfood')" data-filter="stayfood" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-ocean-50">住宿與美食</button>
+        </div>
+      </div>
+
+      <!-- 大尺寸圖文卡片網格 -->
+      <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== 頁面 3：交通路線圖解 ==================== -->
+    <section id="page-routes" class="page-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側互動式台灣東部 SVG 簡圖 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-sand-300 shadow-sm flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-xl font-black text-ocean-800">台灣東部海岸與縱谷路線圖解</h2>
+              <p class="text-xs text-slate-500 mt-0.5">點擊地圖上的站點圓點，即可查看圖片預覽與導航資訊</p>
+            </div>
+            <!-- 分色圖例 -->
+            <div class="flex flex-wrap gap-3 text-xs font-bold">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>Day 1</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-ocean-500 inline-block"></span>Day 2</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>Day 3</span>
+            </div>
+          </div>
+
+          <div class="relative bg-ocean-50/80 rounded-2xl border border-ocean-100 p-2 overflow-hidden flex-1 flex items-center justify-center">
+            <svg viewBox="0 0 420 680" class="w-full max-w-[380px] h-auto select-none">
+              <defs>
+                <pattern id="wavePattern" width="40" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M0 10 Q10 5 20 10 T40 10" fill="none" stroke="#bae6fd" stroke-width="1" opacity="0.7"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="420" height="680" fill="url(#wavePattern)" />
+
+              <!-- 台灣東部輪廓 -->
+              <path d="M125 35 C160 25, 220 35, 265 65 C295 85, 290 120, 265 155 C250 180, 245 225, 235 280 C225 340, 208 400, 195 450 C180 500, 155 565, 130 620 C110 650, 70 640, 50 610 C30 570, 25 480, 35 380 C45 280, 60 180, 90 95 Z"
+                    fill="#fefce8" stroke="#cbd5e1" stroke-width="2.5" />
+              <path d="M110 180 L135 260 L115 360 L100 470 L75 550" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+              <text x="315" y="340" fill="#0284c7" font-size="14" font-weight="700" opacity="0.45" transform="rotate(8 315 340)">太 平 洋</text>
+
+              <!-- Day 1 路線（琥珀橘） -->
+              <path d="M88 605 C115 585, 132 560, 145 535 C158 510, 170 495, 178 480"
+                    fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Day 2 路線（海洋藍） -->
+              <path d="M178 480 C162 455, 158 430, 165 405 C175 385, 205 385, 212 365 C220 335, 224 300, 228 275 C232 245, 236 225, 240 205"
+                    fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Day 3 路線（翠綠） -->
+              <path d="M240 205 C248 175, 255 155, 265 115 C270 85, 235 60, 185 52 C155 48, 138 62, 125 78"
+                    fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Day 1 站點 -->
+              <g class="map-node" onclick="selectRouteNode('fengkang')">
+                <circle cx="88" cy="605" r="8" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+                <text x="16" y="610" font-size="12" font-weight="700" fill="#78350f">楓港 (13:00)</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('jinlun')">
+                <circle cx="145" cy="535" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                <text x="158" y="540" font-size="11.5" font-weight="700" fill="#334155">金崙海灘</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('taitung')">
+                <circle cx="178" cy="480" r="8.5" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+                <text x="192" y="485" font-size="12" font-weight="900" fill="#075985">臺東市區 / 宿</text>
+              </g>
+
+              <!-- Day 2 站點 -->
+              <g class="map-node" onclick="selectRouteNode('luye')">
+                <circle cx="160" cy="432" r="7" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="90" y="436" font-size="11.5" font-weight="700" fill="#334155">鹿野高台</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('yuchang')">
+                <circle cx="182" cy="388" r="6" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="108" y="385" font-size="11" font-weight="600" fill="#0369a1">玉長公路(台30)</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('sanxiantai')">
+                <circle cx="212" cy="365" r="7" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="225" y="370" font-size="11.5" font-weight="700" fill="#334155">三仙台 / 成功</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('shitiping')">
+                <circle cx="222" cy="315" r="7" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="235" y="320" font-size="11.5" font-weight="700" fill="#334155">石梯坪</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('dashibi')">
+                <circle cx="229" cy="270" r="7" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="242" y="275" font-size="11.5" font-weight="700" fill="#334155">大石鼻山步道</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('hualien')">
+                <circle cx="240" cy="205" r="8.5" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
+                <text x="254" y="210" font-size="12" font-weight="900" fill="#075985">花蓮市區 / 宿</text>
+              </g>
+
+              <!-- Day 3 站點 -->
+              <g class="map-node" onclick="selectRouteNode('qingshui')">
+                <circle cx="252" cy="160" r="7" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                <text x="265" y="165" font-size="11.5" font-weight="700" fill="#334155">清水斷崖</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('zhuangwei')">
+                <circle cx="265" cy="112" r="7.5" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                <text x="278" y="117" font-size="11.5" font-weight="700" fill="#334155">壯圍海岸秘境</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('wanli')">
+                <circle cx="195" cy="54" r="7.5" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                <text x="195" y="38" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">萬里陽光溫泉</text>
+              </g>
+              <g class="map-node" onclick="selectRouteNode('sanchong')">
+                <circle cx="125" cy="78" r="8.5" fill="#10b981" stroke="#fff" stroke-width="2.5"/>
+                <text x="68" y="75" font-size="12" font-weight="900" fill="#075985">三重終點</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 互動節點預覽卡（含圖片預覽） -->
+          <div id="node-info-box" class="mt-4 bg-ocean-50 border border-ocean-200 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div id="node-info-img-wrap" class="w-full sm:w-28 h-24 rounded-xl overflow-hidden shrink-0 hidden img-fallback">
+              <img id="node-info-img" src="" alt="站點預覽" class="w-full h-full object-cover" onerror="this.style.display='none';">
+            </div>
+            <div class="flex-1 min-w-0">
+              <p id="node-info-title" class="text-sm font-black text-ocean-800">點擊地圖圓點查看路段資訊</p>
+              <p id="node-info-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">涵蓋從屏東楓港一路北上花東、宜蘭壯圍、萬里返回三重的 13 個關鍵節點。</p>
+            </div>
+            <a id="node-info-link" href="#" target="_blank" rel="noopener"
+              class="hidden shrink-0 px-3.5 py-2 rounded-xl bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-700 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-location-arrow"></i> 導航
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側：每日里程比較長條圖與加油提醒 -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sand-300 shadow-sm space-y-5">
+            <div>
+              <h3 class="text-lg font-black text-ocean-800 flex items-center gap-2">
+                <i class="fa-solid fa-chart-simple text-ocean-600"></i> 每日里程與純車程比較
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">總里程約 566 公里｜總純車程約 11 小時 30 分</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                  <span class="text-amber-600">Day 1｜1/2（六）</span>
+                  <span class="text-slate-700">112 km｜2 時 28 分</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-500 rounded-full transition-all duration-700" style="width: 49%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">最輕鬆的一天，午後出發看夕陽吃貴族世家。</p>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                  <span class="text-ocean-600">Day 2｜1/3（日）</span>
+                  <span class="text-slate-700">225 km｜4 時 41 分</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-ocean-500 rounded-full transition-all duration-700" style="width: 98%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">縱谷切台11線海景北上，風景最豐富的一天。</p>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                  <span class="text-emerald-600">Day 3｜1/4（一）</span>
+                  <span class="text-slate-700">228.6 km｜4 時 20 分</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: 100%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">週一平日北上順暢，安排壯圍看海與萬里泡湯。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 加油時機提醒卡 -->
+          <div class="bg-sand-100 border border-amber-200 rounded-3xl p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-black text-amber-900 flex items-center gap-2">
+              <i class="fa-solid fa-gas-pump text-amber-600"></i> 最佳加油時機提醒
+            </h3>
+            <ul class="space-y-2.5 text-sm text-amber-900/90">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span><strong>楓港出發前加滿：</strong>Day 1 進入南迴公路前務必加滿，確保進入臺東一路順暢。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span><strong>花蓮市區補滿一次：</strong>建議於 Day 2 傍晚抵達花蓮市區或 Day 3 出發前補滿，安心順跑蘇花改與北返國道。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分段文字路線說明與 Google Maps 路線連結 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sand-300 shadow-sm space-y-4">
+        <h3 class="text-lg sm:text-xl font-black text-ocean-800">各路段交通動線與 Google Maps 路線連結</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Day 1｜台9線南迴改</span>
+              <span class="text-xs font-bold text-slate-500">約 112 km</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              從<strong>楓港</strong>出發接台9線（南迴公路／草埔森永隧道），經金崙海灘一路向東至臺東海濱公園與鴻瑞輕旅2館。
+            </p>
+            <a href="https://www.google.com/maps/dir/楓港/金崙海灘/22.756889,121.170667/台東市中山里和平街132號" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-1">
+              <i class="fa-solid fa-diamond-turn-right"></i> 開啟 Day 1 完整 Google Maps 路線
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold">Day 2｜台9 ➔ 台30玉長 ➔ 台11海線</span>
+              <span class="text-xs font-bold text-slate-500">約 225 km</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              台東出發北上<strong>鹿野高台</strong>，經玉長公路（台30線）穿越海岸山脈接台11線，經三仙台、石梯坪、大石鼻山抵花蓮。
+            </p>
+            <a href="https://www.google.com/maps/dir/台東市中山里和平街132號/鹿野高台/三仙台/石梯坪/大石鼻山步道/花蓮市國聯五路105號" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-1">
+              <i class="fa-solid fa-diamond-turn-right"></i> 開啟 Day 2 完整 Google Maps 路線
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Day 3 前段｜蘇花改 ➔ 台2線</span>
+              <span class="text-xs font-bold text-slate-500">約 110 km</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              花蓮站前退房走<strong>台9線（蘇花改）</strong>北上，順停清水斷崖，下蘇澳轉<strong>台2線</strong>前往宜蘭壯圍海岸秘境。
+            </p>
+            <a href="https://www.google.com/maps/dir/花蓮市國聯五路105號/清水斷崖/24.745343,121.819883" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-1">
+              <i class="fa-solid fa-diamond-turn-right"></i> 開啟花蓮 ➔ 壯圍 Google Maps 路線
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Day 3 後段｜國道5號 ➔ 國3 / 國1</span>
+              <span class="text-xs font-bold text-slate-500">約 118.6 km</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              壯圍上<strong>國道5號（雪山隧道）</strong>轉國3基金交流道下接台2線往萬里泡湯；泡完再接台2線轉<strong>國道1號</strong>返抵新北三重。
+            </p>
+            <a href="https://www.google.com/maps/dir/24.745343,121.819883/新北市萬里區磺潭里員潭路55號/新北市三重區" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-1">
+              <i class="fa-solid fa-diamond-turn-right"></i> 開啟壯圍 ➔ 萬里 ➔ 三重 Google Maps 路線
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-ocean-900 text-sky-100/80 text-center py-6 px-4 text-xs mt-8">
+    <p class="font-bold text-white">2027/1/2（六）— 1/4（一）花東北海岸三日自駕小旅行</p>
+    <p class="mt-1">私人行程規劃專用頁面（已設定 noindex 禁止搜尋引擎收錄）· 圖片讀取自本機 images/ 資料夾</p>
+  </footer>
+
+  <script>
+    // 所有景點與美食圖片皆採用本機相對路徑（images/ 資料夾，共 16 張）
+    const IMG_URLS = {
+      fenggang: 'images/fenggang.jpg',
+      jinlun: 'images/jinlun.jpg',
+      taitungBeach: 'images/taitung-park.jpg',
+      hotelRoom: 'images/hotel-hongrui.jpg',
+      steakBuffet: 'images/noble-steak.jpg',
+      luye: 'images/luye.jpg',
+      sanxiantai: 'images/sanxiantai.jpg',
+      shitiping: 'images/shitiping.jpg',
+      dashibi: 'images/dashibishan.jpg',
+      hualienHotel: 'images/hotel-finders.jpg',
+      scallionPancake: 'images/scallion-pancake.jpg',
+      qingshui: 'images/qingshui.jpg',
+      zhuangwei: 'images/zhuangwei.jpg',
+      hotSpring: 'images/wanli-hotspring.jpg',
+      homeSanchong: 'images/home-sanchong.jpg'
+    };
+
+    // 所有景點、起終點、住宿與美食資料（共 15 張卡片）
+    const placesData = [
+      {
+        id: 'fenggang',
+        name: '屏東楓港（Day 1 出發點）',
+        category: 'day1',
+        tag: 'Day 1 出發點',
+        icon: 'fa-flag-checkered',
+        color: 'amber',
+        stay: '13:00 午飯後出發',
+        img: IMG_URLS.fenggang,
+        desc: '台9線南迴公路的起點！在楓港享用午餐並將油箱加滿後，正式展開三天兩夜的花東北海岸自駕小旅行。',
+        tip: '進入南迴公路前務必先加滿油與檢查胎壓，接下來沿線風景極美。',
+        query: '屏東縣枋山鄉楓港'
+      },
+      {
+        id: 'jinlun',
+        name: '金崙海灘',
+        category: 'day1',
+        tag: 'Day 1 海岸秘境',
+        icon: 'fa-water',
+        color: 'amber',
+        stay: '建議停留 40 分鐘',
+        img: IMG_URLS.jinlun,
+        desc: '車停金崙車站前，步行穿過極具特色的彩繪鐵路涵洞，眼前即展開原始開闊的灰色礫石灘與太平洋，還能仰望頭頂高聳的金崙大橋。',
+        tip: '距楓港車程約 1 小時，適合作為南迴公路後的第一個伸展看海點。',
+        query: '金崙海灘'
+      },
+      {
+        id: 'taitung_beach',
+        name: '臺東海濱公園（指定海邊座標）',
+        category: 'day1',
+        tag: 'Day 1 指定秘境',
+        icon: 'fa-sun',
+        color: 'amber',
+        stay: '建議停留 1 時 45 分',
+        img: IMG_URLS.taitungBeach,
+        desc: '指定座標 22°45\'24.8"N 121°10\'14.4"E，緊鄰太平洋視野毫無遮蔽，沿著海岸步道散步聽浪、看夕陽放空非常療癒。',
+        tip: '1 月初日落時間約 17:15，15:30 抵達剛好享受傍晚最舒服的海風與晚霞。',
+        query: '22.756889,121.170667'
+      },
+      {
+        id: 'hongrui',
+        name: '鴻瑞輕旅2館（Day 1 住宿）',
+        category: 'stayfood',
+        subDay: 'day1',
+        tag: 'Day 1 住宿',
+        icon: 'fa-bed',
+        color: 'ocean',
+        stay: '17:25 入住',
+        img: IMG_URLS.hotelRoom,
+        desc: '地址：台東市中山里和平街132號。距離海濱公園車程約 10 分鐘、距離貴族世家臺東店僅約 5 分鐘，位置相當便利。',
+        tip: '若想先放行李再去看夕陽，也可調整為 15:30 先進民宿後再去海濱公園。',
+        query: '台東市中山里和平街132號'
+      },
+      {
+        id: 'noble_family',
+        name: '貴族世家－臺東店',
+        category: 'stayfood',
+        subDay: 'day1',
+        tag: 'Day 1 重點晚餐',
+        icon: 'fa-utensils',
+        color: 'rose',
+        stay: '18:00 – 20:00（2 小時）',
+        img: IMG_URLS.steakBuffet,
+        desc: '被網友封為「全台最強、最在地化」的傳奇牛排館！自助吧豐富度堪比飯店，有定時出爐叫號的現烤烤雞、現剁烤鴨、山豬皮與超人氣奶蓋綠。',
+        tip: '重要提醒：1/2 為週六晚餐尖峰，務必提前電話訂位（089-323-855）以免久候。',
+        query: '貴族世家 台東店'
+      },
+      {
+        id: 'luye',
+        name: '鹿野高台',
+        category: 'day2',
+        tag: 'Day 2 縱谷眺望',
+        icon: 'fa-mountain-sun',
+        color: 'sky',
+        stay: '建議停留 1 小時',
+        img: IMG_URLS.luye,
+        desc: '冬季少了熱氣球人潮格外清幽，直上觀景涼亭與大草坡即可俯瞰整個龍田村棋盤式農田與卑南溪谷地風光。',
+        tip: '天氣晴朗時常有機會看見飛行傘在空中盤旋。',
+        query: '鹿野高台'
+      },
+      {
+        id: 'sanxiantai',
+        name: '三仙台／成功漁港午餐',
+        category: 'day2',
+        tag: 'Day 2 海線地標',
+        icon: 'fa-bridge-water',
+        color: 'sky',
+        stay: '午餐＋景點 1.5 小時',
+        img: IMG_URLS.sanxiantai,
+        desc: '經由玉長公路（台30線）穿越海岸山脈切出海線台11線，先在成功鎮吃現撈鬼頭刀或旗魚午餐，再到三仙台看八拱跨海步橋。',
+        tip: '成功漁港周邊海產新鮮實惠，是台11線中繼午餐的最佳選擇。',
+        query: '三仙台'
+      },
+      {
+        id: 'shitiping',
+        name: '石梯坪',
+        category: 'day2',
+        tag: 'Day 2 海岸奇景',
+        icon: 'fa-gem',
+        color: 'sky',
+        stay: '建議停留 45 分鐘',
+        img: IMG_URLS.shitiping,
+        desc: '花蓮豐濱鄉的世界級戶外地質教室，擁有壯觀的單面山與白色凝灰岩壺穴海蝕平台，海浪拍岸氣勢磅礴。',
+        tip: '海蝕平台石面凹凸不平，建議穿著止滑好走的運動鞋。',
+        query: '石梯坪'
+      },
+      {
+        id: 'dashibi',
+        name: '大石鼻山步道',
+        category: 'day2',
+        tag: 'Day 2 輕鬆步道',
+        icon: 'fa-person-hiking',
+        color: 'sky',
+        stay: '建議停留 45 分鐘',
+        img: IMG_URLS.dashibi,
+        desc: '緊鄰磯崎海灘的親民木棧道，只需步行 10～15 分鐘即可輕鬆攻頂涼亭，360 度俯瞰山海交界與蔚藍海灣。',
+        tip: '視野絕佳、CP 值極高，是台11線最受歡迎的短程海景步道。',
+        query: '大石鼻山步道'
+      },
+      {
+        id: 'finders_hotel',
+        name: '路境行旅－花蓮站前館',
+        category: 'stayfood',
+        subDay: 'day2',
+        tag: 'Day 2 住宿',
+        icon: 'fa-hotel',
+        color: 'ocean',
+        stay: '16:40 入住',
+        img: IMG_URLS.hualienHotel,
+        desc: '地址：花蓮市國聯五路105號（花蓮火車站前站生活圈），地理位置極佳，晚上逛夜市或市區採買都非常順暢。',
+        tip: '建議抵達花蓮市區後順道把油補滿，隔天上蘇花改更安心。',
+        query: '花蓮市國聯五路105號'
+      },
+      {
+        id: 'scallion_pancake',
+        name: '花蓮炸蛋蔥油餅（黃車／藍車）',
+        category: 'stayfood',
+        subDay: 'day2',
+        tag: 'Day 2 美食備選',
+        icon: 'fa-fire-burner',
+        color: 'rose',
+        stay: '傍晚外帶點心',
+        img: IMG_URLS.scallionPancake,
+        desc: '花蓮復興街超人氣雙雄！黃車餅皮蓬鬆 Q 彈、半熟蛋爆漿；老牌藍車餅皮帶酥脆嚼勁、辣醬香氣十足。',
+        tip: '黃車 12:20–18:30、老牌藍車 12:30–18:30，建議最晚 17:45 前抵達以免完售！',
+        query: '炸蛋蔥油餅 黃車 花蓮'
+      },
+      {
+        id: 'qingshui',
+        name: '清水斷崖（崇德／匯德觀景台）',
+        category: 'day3',
+        tag: 'Day 3 壯闊峭壁',
+        icon: 'fa-water',
+        color: 'emerald',
+        stay: '09:30 – 10:00（30 分）',
+        img: IMG_URLS.qingshui,
+        desc: '從花蓮市區退房走台9線蘇花改北上，順道停靠崇德或匯德景觀台，俯瞰幾乎垂直落入太平洋的峭壁與漸層湛藍海色。',
+        tip: '適合當作蘇花路段前的中繼拍照點，稍作休息再出發。',
+        query: '清水斷崖'
+      },
+      {
+        id: 'zhuangwei',
+        name: '宜蘭壯圍海岸秘境（指定座標）',
+        category: 'day3',
+        tag: 'Day 3 指定秘境',
+        icon: 'fa-umbrella-beach',
+        color: 'emerald',
+        stay: '12:00 – 13:45（1 時 45 分）',
+        img: IMG_URLS.zhuangwei,
+        desc: '座標 24.745343, 121.819883。車停「壯圍沙丘生態園區」停車場，穿過防風林小徑走約 5 分鐘即達黑沙灘，正對龜山島看海放空。',
+        tip: '遊客中心內有洗手間與咖啡廳，離開前可買杯熱咖啡暖身。',
+        query: '24.745343,121.819883'
+      },
+      {
+        id: 'sunshine_hotspring',
+        name: '萬里 陽光溫泉會館',
+        category: 'stayfood',
+        subDay: 'day3',
+        tag: 'Day 3 壓軸泡湯',
+        icon: 'fa-hot-tub-person',
+        color: 'emerald',
+        stay: '15:00 – 17:30（2.5 小時）',
+        img: IMG_URLS.hotSpring,
+        desc: '新北市萬里區磺潭里員潭路55號，藏身於山林間的天然白磺泉會館。可選雙人湯屋或大眾裸湯洗去三天開車疲勞，泡完還能在館內用餐休息。',
+        tip: '週一營業時間為 11:00–00:00，時間充裕無壓力。',
+        query: '新北市萬里區磺潭里員潭路55號'
+      },
+      {
+        id: 'home_sanchong',
+        name: '三重家－小資宅（旅程終點）',
+        category: 'day3',
+        tag: 'Day 3 終點',
+        icon: 'fa-house',
+        color: 'emerald',
+        stay: '預計 18:20 返抵',
+        img: IMG_URLS.homeSanchong,
+        desc: '從萬里陽光溫泉會館接台2線轉國道1號返回新北市三重區，溫暖又安心的小資宅是這趟環島旅行最棒的終點。',
+        tip: '記得把這三天買的花東伴手禮與拍的美照整理出來慢慢回味！',
+        query: '新北市三重區'
+      }
+    ];
+
+    // 每日時間軸資料
+    const itineraryData = {
+      day1: {
+        summary: '約 112 公里｜純車程約 2 小時 28 分',
+        items: [
+          { time: '13:00', title: '楓港午飯後出發', drive: '台9線南迴公路', desc: '出發前先在楓港把油加滿，沿南迴改穿越草埔森永隧道，駛上緊貼太平洋的金崙大橋。', placeId: 'fenggang', query: '屏東縣枋山鄉楓港', img: IMG_URLS.fenggang, type: 'start' },
+          { time: '14:00 – 14:40', title: '金崙海灘', drive: '車程約 1 小時', desc: '步行穿過彩繪鐵路涵洞，近距離欣賞原始灰色礫石灘、太平洋海浪與頭頂高架橋。', placeId: 'jinlun', query: '金崙海灘', img: IMG_URLS.jinlun, type: 'spot' },
+          { time: '15:30 – 17:15', title: '臺東海濱公園（看夕陽放空）', drive: '車程約 50 分鐘', desc: '指定座標 22°45\'24.8"N 121°10\'14.4"E，一路散步吹海風迎接 1 月初 17:15 的夕陽晚霞。', placeId: 'taitung_beach', query: '22.756889,121.170667', img: IMG_URLS.taitungBeach, type: 'spot' },
+          { time: '17:25 – 17:50', title: '入住台東「鴻瑞輕旅2館」', drive: '車程約 10 分鐘', desc: '地址：台東市中山里和平街132號。放好行李稍作休息，準備出門享用重點晚餐。', placeId: 'hongrui', query: '台東市中山里和平街132號', img: IMG_URLS.hotelRoom, type: 'stay' },
+          { time: '18:00 – 20:00', title: '貴族世家－臺東店（重點晚餐）', drive: '車程約 5 分鐘', desc: '現烤烤雞、烤鴨、山豬皮與奶蓋綠自助吧！週六晚餐務必提前電話訂位：089-323-855。', placeId: 'noble_family', query: '貴族世家 台東店', img: IMG_URLS.steakBuffet, type: 'food' }
+        ]
+      },
+      day2: {
+        summary: '約 225 公里｜純車程約 4 小時 41 分',
+        items: [
+          { time: '09:00', title: '台東鴻瑞輕旅2館出發', drive: '台9線縱谷北上', desc: '退房出發，沿花東縱谷北上前往鹿野高台。', placeId: 'hongrui', query: '台東市中山里和平街132號', img: IMG_URLS.hotelRoom, type: 'start' },
+          { time: '09:40 – 10:40', title: '鹿野高台', drive: '車程約 40 分鐘', desc: '冬日大草坡格外清幽，在高眺亭俯瞰龍田村棋盤式農田與卑南溪谷地。', placeId: 'luye', query: '鹿野高台', img: IMG_URLS.luye, type: 'spot' },
+          { time: '11:50 – 13:20', title: '三仙台／成功漁港午餐', drive: '切台30線玉長公路至台11線（約 1 時 10 分）', desc: '品嚐新鮮鬼頭刀魚排或旗魚生魚片午餐，再到三仙台欣賞八拱跨海步橋。', placeId: 'sanxiantai', query: '三仙台', img: IMG_URLS.sanxiantai, type: 'spot' },
+          { time: '14:05 – 15:35', title: '石梯坪 ＆ 大石鼻山步道', drive: '沿台11線北上豐濱鄉', desc: '雙景點共停留約 1.5 小時，先看世界級海蝕平台，再花 10 分鐘登頂涼亭看 360 度海灣。', placeId: 'shitiping', query: '石梯坪', img: IMG_URLS.shitiping, type: 'spot' },
+          { time: '16:40', title: '入住「路境行旅－花蓮站前館」', drive: '台11線北上直達花蓮市區', desc: '地址：花蓮市國聯五路105號。建議在市區順道將油補滿，隔天上蘇花改更安心。', placeId: 'finders_hotel', query: '花蓮市國聯五路105號', img: IMG_URLS.hualienHotel, type: 'stay' },
+          { time: '傍晚／晚上', title: '炸蛋蔥油餅備選 ＆ 東大門夜市', drive: '花蓮市區自由移動', desc: '備選：復興街黃車（12:20–18:30，建議 17:45 前買）或老牌藍車（12:30–18:30）；晚上逛東大門夜市。', placeId: 'scallion_pancake', query: '花蓮東大門夜市', img: IMG_URLS.scallionPancake, type: 'food' }
+        ]
+      },
+      day3: {
+        summary: '約 228.6 公里｜純車程約 4 小時 20 分',
+        items: [
+          { time: '09:00', title: '路境行旅－花蓮站前館退房出發', drive: '台9線蘇花路廊北上', desc: '週一平日北上車流順暢，退房後直接沿蘇花路廊往北出發。', placeId: 'finders_hotel', query: '花蓮市國聯五路105號', img: IMG_URLS.hualienHotel, type: 'start' },
+          { time: '09:30 – 10:00', title: '清水斷崖（崇德／匯德觀景台）', drive: '車程約 30 分鐘', desc: '順停看海拍峭壁與太平洋湛藍漸層，稍作伸展再進蘇花改。', placeId: 'qingshui', query: '清水斷崖', img: IMG_URLS.qingshui, type: 'spot' },
+          { time: '12:00 – 13:45', title: '宜蘭壯圍海岸秘境', drive: '經蘇花改接台2線北上', desc: '座標 24.745343, 121.819883，停壯圍沙丘生態園區停車場穿防風林看黑沙灘與龜山島。', placeId: 'zhuangwei', query: '24.745343,121.819883', img: IMG_URLS.zhuangwei, type: 'spot' },
+          { time: '15:00 – 17:30', title: '萬里 陽光溫泉會館（壓軸泡湯）', drive: '國5接國3轉台2線', desc: '新北市萬里區磺潭里員潭路55號，天然白磺泉泡湯放鬆 2.5 小時，週一營業至 00:00。', placeId: 'sunshine_hotspring', query: '新北市萬里區磺潭里員潭路55號', img: IMG_URLS.hotSpring, type: 'spot' },
+          { time: '18:20', title: '返抵三重家－小資宅', drive: '車程約 50 分鐘（台2線轉國道1號）', desc: '身心暖呼呼後輕鬆開回三重，平安結束三天兩夜的花東北海岸自駕小旅行！', placeId: 'home_sanchong', query: '新北市三重區', img: IMG_URLS.homeSanchong, type: 'end' }
+        ]
+      }
+    };
+
+    // SVG 互動路線節點資料（含完整 16 張圖片對應預覽）
+    const routeNodeInfo = {
+      fengkang: { title: '楓港（Day 1 起點）', desc: '13:00 午飯後加滿油出發，接台9線南迴公路向東。', query: '屏東縣枋山鄉楓港', img: IMG_URLS.fenggang },
+      jinlun: { title: '金崙海灘（Day 1）', desc: '距楓港車程約 1 小時，穿過彩繪涵洞看太平洋。', query: '金崙海灘', img: IMG_URLS.jinlun },
+      taitung: { title: '臺東市區 / 鴻瑞輕旅2館（Day 1 宿）', desc: '含臺東海濱公園看夕陽與貴族世家臺東店晚餐。', query: '台東市中山里和平街132號', img: IMG_URLS.hotelRoom },
+      luye: { title: '鹿野高台（Day 2）', desc: '09:40 抵達，大草坡俯瞰縱谷與龍田村棋盤農田。', query: '鹿野高台', img: IMG_URLS.luye },
+      yuchang: { title: '台30線 玉長公路（Day 2）', desc: '連接縱谷台9線與東海岸台11線的關鍵隧道公路。', query: '玉長公路', img: IMG_URLS.sanxiantai },
+      sanxiantai: { title: '三仙台 / 成功漁港（Day 2）', desc: '午餐品嚐鬼頭刀與旗魚，順遊八拱跨海步橋。', query: '三仙台', img: IMG_URLS.sanxiantai },
+      shitiping: { title: '石梯坪（Day 2）', desc: '沿台11線北上花蓮豐濱，欣賞世界級海蝕平台。', query: '石梯坪', img: IMG_URLS.shitiping },
+      dashibi: { title: '大石鼻山步道（Day 2）', desc: '10 分鐘木棧道登頂涼亭，360 度俯瞰磯崎海灣。', query: '大石鼻山步道', img: IMG_URLS.dashibi },
+      hualien: { title: '花蓮市區 / 路境行旅（Day 2 宿）', desc: '入住站前館，晚上逛東大門夜市與蔥油餅備選。', query: '花蓮市國聯五路105號', img: IMG_URLS.hualienHotel },
+      qingshui: { title: '清水斷崖（Day 3）', desc: '09:30–10:00 順停崇德／匯德觀景台俯瞰峭壁海色。', query: '清水斷崖', img: IMG_URLS.qingshui },
+      zhuangwei: { title: '宜蘭壯圍海岸秘境（Day 3）', desc: '12:00–13:45 停壯圍沙丘停車場看黑沙灘與龜山島。', query: '24.745343,121.819883', img: IMG_URLS.zhuangwei },
+      wanli: { title: '萬里 陽光溫泉會館（Day 3）', desc: '15:00–17:30 天然白磺泉泡湯放鬆 2.5 小時。', query: '新北市萬里區磺潭里員潭路55號', img: IMG_URLS.hotSpring },
+      sanchong: { title: '三重家－小資宅（Day 3 終點）', desc: '18:20 返抵三重，結束愉快的環島小旅行！', query: '新北市三重區', img: IMG_URLS.homeSanchong }
+    };
+
+    // 切換主要導覽頁面
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`page-${pageId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-ocean-600', 'text-white', 'shadow-md');
+        btn.classList.add('text-slate-600', 'hover:bg-ocean-50', 'hover:text-ocean-600');
+      });
+      const activeBtn = document.getElementById(`nav-${pageId}`);
+      activeBtn.classList.remove('text-slate-600', 'hover:bg-ocean-50', 'hover:text-ocean-600');
+      activeBtn.classList.add('bg-ocean-600', 'text-white', 'shadow-md');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 切換 Day 1 / Day 2 / Day 3 時間軸（含縮圖卡片）
+    function switchDay(dayKey) {
+      document.querySelectorAll('.day-tab').forEach(tab => {
+        tab.classList.remove('bg-ocean-600', 'text-white', 'shadow-md');
+        tab.classList.add('text-slate-600', 'hover:bg-white');
+      });
+      const activeTab = document.getElementById(`tab-${dayKey}`);
+      activeTab.classList.remove('text-slate-600', 'hover:bg-white');
+      activeTab.classList.add('bg-ocean-600', 'text-white', 'shadow-md');
+
+      const data = itineraryData[dayKey];
+      document.getElementById('day-summary-pill').innerHTML = `<i class="fa-solid fa-gauge-high"></i><span>${data.summary}</span>`;
+
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = data.items.map((item, idx) => {
+        const iconMap = {
+          start: 'fa-flag-checkered bg-amber-500',
+          spot: 'fa-camera bg-ocean-600',
+          stay: 'fa-bed bg-sky-700',
+          food: 'fa-utensils bg-rose-500',
+          end: 'fa-house bg-emerald-600'
+        };
+        const badgeStyle = iconMap[item.type] || 'fa-location-dot bg-ocean-600';
+        const iconClass = badgeStyle.split(' ')[0];
+        const bgClass = badgeStyle.split(' ')[1];
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
+
+        return `
+          <div class="relative flex gap-3 sm:gap-5 items-stretch">
+            <!-- 左側時間軸線 -->
+            <div class="flex flex-col items-center shrink-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl ${bgClass} text-white flex items-center justify-center shadow-md z-10">
+                <i class="fa-solid ${iconClass} text-xs sm:text-sm"></i>
+              </div>
+              ${idx < data.items.length - 1 ? '<div class="w-0.5 flex-1 bg-ocean-200 my-1"></div>' : ''}
+            </div>
+
+            <!-- 右側卡片（含縮圖） -->
+            <div class="flex-1 bg-white rounded-3xl p-4 border border-sand-300 shadow-sm hover:shadow-md transition-all mb-1 flex flex-col sm:flex-row gap-4">
+              <div class="w-full sm:w-32 h-36 sm:h-auto rounded-2xl overflow-hidden shrink-0 img-fallback">
+                <img src="${item.img}" alt="${item.title}" loading="lazy"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fa-solid fa-image text-2xl opacity-70\\'></i>';"
+                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-ocean-50 text-ocean-700 text-xs font-black">${item.time}</span>
+                    <span class="text-xs font-bold text-slate-500 flex items-center gap-1">
+                      <i class="fa-solid fa-car text-ocean-500"></i> ${item.drive}
+                    </span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-black text-slate-900">${item.title}</h3>
+                  <p class="text-sm text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100">
+                  <button onclick="jumpToPlace('${item.placeId}')"
+                    class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-ocean-50 text-slate-800 hover:text-ocean-700 text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-ocean-600"></i> 查看介紹
+                  </button>
+                  <a href="${mapUrl}" target="_blank" rel="noopener"
+                    class="px-3.5 py-1.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-arrow"></i> Google Maps 導航
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 渲染景點介紹大圖卡片
+    function renderPlaces(filter = 'all') {
+      const grid = document.getElementById('places-grid');
+      const filtered = placesData.filter(p => {
+        if (filter === 'all') return true;
+        if (filter === 'stayfood') return p.category === 'stayfood';
+        return p.category === filter || p.subDay === filter;
+      });
+
+      const colorClasses = {
+        amber: 'bg-amber-50 text-amber-800 border-amber-200',
+        sky: 'bg-sky-50 text-sky-800 border-sky-200',
+        emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        ocean: 'bg-ocean-50 text-ocean-800 border-ocean-200',
+        rose: 'bg-rose-50 text-rose-800 border-rose-200'
+      };
+
+      grid.innerHTML = filtered.map(p => {
+        const badgeClass = colorClasses[p.color] || colorClasses.ocean;
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}`;
+        return `
+          <article id="place-card-${p.id}" class="bg-white rounded-3xl overflow-hidden border border-sand-300 shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <!-- 大尺寸高畫質景點圖片 -->
+            <div class="relative w-full h-52 overflow-hidden img-fallback">
+              <img src="${p.img}" alt="${p.name}" loading="lazy"
+                   onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'px-3 text-center\\'>${p.name}</span>';"
+                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border shadow-sm backdrop-blur-sm ${badgeClass}">
+                <i class="fa-solid ${p.icon}"></i> ${p.tag}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-lg font-black text-slate-900 leading-snug">${p.name}</h3>
+                </div>
+                <p class="text-xs font-bold text-ocean-600 flex items-center gap-1">
+                  <i class="fa-regular fa-clock"></i> ${p.stay}
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+                <div class="bg-sand-100 rounded-2xl p-3 border border-amber-200/70 text-xs text-slate-700 flex items-start gap-2">
+                  <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
+                  <span>${p.tip}</span>
+                </div>
+              </div>
+              <a href="${mapUrl}" target="_blank" rel="noopener"
+                class="w-full py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm">
+                <i class="fa-solid fa-location-arrow"></i> Google Maps 導航
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 篩選按鈕互動
+    function filterPlaces(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-ocean-50');
+          btn.classList.add('bg-ocean-600', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-ocean-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-ocean-50');
+        }
+      });
+      renderPlaces(filter);
+    }
+
+    // 跳轉並高亮指定景點卡片
+    function jumpToPlace(placeId) {
+      switchPage('places');
+      filterPlaces('all');
+      setTimeout(() => {
+        const card = document.getElementById(`place-card-${placeId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('highlight-card');
+          setTimeout(() => card.classList.remove('highlight-card'), 3400);
+        }
+      }, 120);
+    }
+
+    // SVG 互動節點點擊事件（含圖片預覽顯示）
+    function selectRouteNode(nodeKey) {
+      const info = routeNodeInfo[nodeKey];
+      if (!info) return;
+      document.getElementById('node-info-title').textContent = info.title;
+      document.getElementById('node-info-desc').textContent = info.desc;
+
+      const imgWrap = document.getElementById('node-info-img-wrap');
+      const imgEl = document.getElementById('node-info-img');
+      imgEl.style.display = 'block';
+      imgEl.src = info.img;
+      imgWrap.classList.remove('hidden');
+
+      const link = document.getElementById('node-info-link');
+      link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(info.query)}`;
+      link.classList.remove('hidden');
+    }
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      switchDay('day1');
+      renderPlaces('all');
+    });
+  </script>
+</body>
+</html>
